@@ -18,11 +18,16 @@ function ToDoList(){
     useEffect(()=>{
         setSize(text.length + 1)
     },[text])
+
+    const removeFromTodo = (removable: string) => {
+        setTodos(prev => prev.filter(e => e !== removable))
+    }
+
     return(<>
         <input style={{width: size + "rem"}} type="text" value={text} onChange={(e)=>setText(e.target.value)}/>
         <button onClick={addToTodos}>+</button>
         <ul>
-            { todos.map(todo => <li>{todo}</li>) }
+            { todos.map(todo => <li>{todo} <button onClick={()=>removeFromTodo(todo)}>❌</button> </li>) }
         </ul>
     </>)
 }
